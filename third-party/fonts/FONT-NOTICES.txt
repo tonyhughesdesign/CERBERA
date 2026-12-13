@@ -1,0 +1,57 @@
+Companion typefaces
+Copyright, trademark, designer and manufacturer records from the supplied
+TrueType name tables. The accompanying OFL notices include the additional
+copyright lines from each family’s distribution.
+
+IBM Plex Sans
+-------------
+Copyright 2019 IBM Corp. All rights reserved.
+IBM Plex(r) is a trademark of IBM Corp, registered in many jurisdictions worldwide.
+Manufacturer: Bold Monday
+Designer: Mike Abbink, Paul van der Laan, Pieter van Rosmalen
+Version 3.201
+License: IBM-Plex-OFL.txt
+
+Source Serif 4 Italic
+---------------------
+© 2014 - 2021 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name ‘Source’.
+Source is a trademark of Adobe Systems Incorporated in the United States and/or other countries.
+Manufacturer: Adobe Systems Incorporated
+Designer: Frank Grießhammer
+Version 4.004;hotconv 1.0.116;makeotfexe 2.5.65601
+License: Source-Serif-4-OFL.txt
+
+Barlow Semi Condensed
+---------------------
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+Manufacturer: Tribby Type
+Designer: Jeremy Tribby
+Version 1.408
+License: Barlow-Semi-Condensed-OFL.txt
+
+Source Sans 3
+-------------
+© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’
+Source is a trademark of Adobe in the United States and/or other countries.
+Manufacturer: Adobe
+Designer: Paul D. Hunt
+Version 3.052;hotconv 1.1.0;makeotfexe 2.6.0
+License: Source-Sans-3-OFL.txt
+
+Inter
+-----
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Inter UI and Inter is a trademark of rsms.
+Manufacturer: rsms
+Designer: Rasmus Andersson
+Version 4.001;git-66647c0bb
+License: Inter-OFL.txt
+
+IBM Plex Mono
+-------------
+Copyright 2017 IBM Corp. All rights reserved.
+IBM Plex(r) is a trademark of IBM Corp, registered in many jurisdictions worldwide.
+Manufacturer: Bold Monday
+Designer: Mike Abbink, Paul van der Laan, Pieter van Rosmalen
+Version 2.3
+License: IBM-Plex-OFL.txt

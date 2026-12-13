@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>CERBERA / Type Studio</title><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data: blob:; font-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="studio.css"></head>
+<body><header class="header"><div class="branding"><div class="mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 23 14 7h4l10 16M8 26h16"/></svg></div><div class="brandtext"><svg class="brandname" id="brandSvg" viewBox="0 0 1000 130" aria-label="Cerbera"></svg><span class="brandcaption">PARAMETRIC TYPE STUDIO / 05</span></div></div><div class="headeractions"><span class="status"><span class="statusdot"></span><span id="statusText">Local workspace</span></span><button id="helpBtn" class="ghost tiny" title="Studio guide" aria-label="Studio guide">?</button><button id="openBtn" class="iconbtn" title="Open project"><svg viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM3 19l4-7h14"/></svg><span class="desktop-label">Open</span></button><button id="saveBtn" class="iconbtn" title="Save project"><svg viewBox="0 0 24 24"><path d="M5 3h12l3 3v15H4V3zM8 3v7h8V3M8 21v-7h8v7"/></svg><span class="desktop-label">Save</span></button><button id="exportBtn" class="primary iconbtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export</button></div></header>
+<div class="layout"><aside class="sidebar" aria-label="Design controls"><div class="sidehead"><div class="side-title-row"><div><div class="eyebrow">Design system</div><div class="h2">Glyph controls</div></div><div class="history"><button id="undoBtn" title="Undo" aria-label="Undo">↶</button><button id="redoBtn" title="Redo" aria-label="Redo">↷</button></div></div><label class="sr-only" for="preset">Design preset</label><div class="preset-actions"><select class="select" id="preset"><option value="">Custom</option><option value="Standard">01 / Standard</option><option value="Industrial">02 / Industrial</option><option value="Orbital">03 / Orbital</option><option value="Terminal">04 / Terminal</option><option value="Compact">05 / Compact</option></select><button id="resetBtn" title="Restore the workspace defaults, including the sample, kerning and individual edits. Undo with ⌘Z."><svg aria-hidden="true" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3v4h4"/><path d="M2.4 6.4a5.7 5.7 0 1 1 .8 5"/></svg>Reset All Settings</button></div></div><div id="scopeStatus" class="scope-status" role="status">All glyphs inherit family</div>
+<div class="controls" id="controls"></div><div class="sidefoot"><span>1000 UPM / VECTOR</span><span>V 1.5.2 / STUDIO</span></div></aside>
+<main class="workspace"><div class="worktitle"><div><div class="eyebrow">Typeface workshop / live instance</div><h1 id="workName">Cerbera</h1></div><div class="meta"><span>209 CHARACTERS</span><span class="sep">/</span><span>3 EXPORT AXES</span></div></div><div class="modebar" role="group" aria-label="Preview mode"><button data-mode="tester" class="active">Type tester</button><button data-mode="inspector">Glyph inspector</button><button data-mode="compare">Compare</button><span class="spacer"></span><button id="focusBtn" aria-pressed="false" title="Hide controls and library for a larger specimen">Focus</button><button id="invertBtn" title="Invert preview colours">◐ &nbsp; Invert</button></div><section class="stage-card"><div class="stage-toolbar"><div class="stage-label"><span class="eyebrow">01</span><strong id="stageTitle">Live specimen</strong></div><div class="toolbar-right"><button id="guideBtn" class="toggle active" aria-pressed="true">Guides</button><button id="fitBtn" class="toggle active" aria-pressed="true">Fit</button><div class="preview-size" id="previewSize" title="Preview size · 0–900 px · Adjust to leave Fit mode"><input id="zoomRange" class="range" type="range" min="0" max="900" step="1" value="126" aria-label="Preview size in pixels"><label class="sr-only" for="zoomInput">Preview size in pixels</label><input id="zoomInput" class="zoom-input" type="number" inputmode="numeric" min="0" max="900" step="1" value="126"><span class="subtle mono">px</span></div><span class="tool-divider"></span><label class="sr-only" for="alignSelect">Text alignment</label><select id="alignSelect" class="select" style="padding:5px 7px;font-size:11px"><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select><div class="colourrow"><label class="sr-only" for="inkPicker">Ink colour</label><input type="color" id="inkPicker" title="Ink colour"><label class="sr-only" for="paperPicker">Background colour</label><input type="color" id="paperPicker" title="Background colour"></div></div></div><div class="stage fit" id="stage" aria-label="Typeface preview"></div><div class="sample-panel" id="samplePanel"><label for="sample">Sample</label><textarea id="sample" rows="2" spellcheck="false" maxlength="1600" placeholder="Type your own sample"></textarea><button id="spacingBtn" aria-pressed="false" class="tiny ghost" title="Adjust any pair or selection">Spacing</button><button id="signatureBtn" class="tiny ghost" title="Restore CERBERA and the Isaac Asimov quotation">Signature</button><select id="samplePresets" class="select" aria-label="Sample text"><option value="">Sample text…</option><option value="display">CERBERA signature</option><option value="alphabet">Alphabet</option><option value="numbers">Numerals</option><option value="mixed">Mixed case</option><option value="latvian">European</option><option value="pairs">Kerning pairs</option></select></div><section id="companions" aria-label="Companion typefaces">
+ <div class="cp-bar">
+  <button id="companionToggle" aria-expanded="false" aria-controls="companionPanel companionTools"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2l4 4-4 4" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>Font pairings</button>
+  <span id="companionSummary"></span>
+  <div id="companionTools" hidden>
+   <select id="companionFace" class="select" aria-label="Companion typeface" title="Auto follows your design. Pick a family to keep it."><option value="auto">Auto</option></select>
+   <select id="companionWeight" class="select" aria-label="Companion weight" title="Weight of the companion only"><option value="auto">Auto</option><option>400</option><option>500</option><option>600</option></select>
+   <button id="companionAll" aria-pressed="false" aria-controls="companionGrid">All six</button>
+   <button id="companionEdit" aria-expanded="false" aria-controls="companionFields">Edit text</button>
+  </div>
+ </div>
+ <div id="companionPanel" hidden>
+  <div id="companionFields" hidden><label>Supporting text<input id="companionCopy" type="text" maxlength="160" placeholder="Leave blank to use suggested copy"></label><button id="companionDefault" title="Use the suggested line again">Use suggestion</button></div>
+  <div id="companionPreview">
+   <div class="cp-left"><div class="cp-label" id="companionLabel"></div><svg id="companionWord" role="img" preserveAspectRatio="xMinYMid meet"><path fill="currentColor" fill-rule="nonzero"/></svg></div>
+   <div class="cp-right"><div class="cp-label" id="companionUse"></div><div id="companionLine"></div></div>
+  </div>
+  <div id="companionGrid" role="group" aria-label="Compare six companion families" hidden></div>
+ </div>
+</section>
+<div id="missingNotice" class="missing-notice" role="status" hidden></div><div class="stagefoot"><span id="metricReadout"></span><span id="styleReadout"></span></div></section><div class="specimen-head"><div><div class="eyebrow">Character library</div><h2>Glyph repertoire</h2></div><div class="glyph-filters" id="glyphFilters" role="group" aria-label="Filter characters"><button data-filter="caps" class="active">A–Z</button><button data-filter="lower">a–z</button><button data-filter="digits">0–9</button><button data-filter="symbols">Symbols</button><div id="extendedMenu" class="extended-menu"><button id="extendedBtn" aria-expanded="false" aria-controls="extendedPanel" title="Hover or click to reveal accented glyphs">Extended <span aria-hidden="true">⌄</span></button><section id="extendedPanel" class="extended-panel" hidden aria-label="Extended Latin glyphs"><div class="extended-title"><span>Extended Latin</span><button id="closeExtended" class="tiny" aria-label="Close extended glyphs">×</button></div><div id="extendedGrid" class="glyph-grid"></div></section></div></div></div><div class="glyph-grid" id="glyphGrid" role="group" aria-label="Character library"></div><div class="footer"><span>Original outlines · real-time geometry · works entirely offline</span><span>Click a glyph to inspect. Unlock individual editing only when needed.</span></div></main></div>
+<input type="file" id="projectFile" accept=".cerbera,.json,application/json" hidden>
+<div class="modal" id="exportModal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="exportTitle"><div class="dialog-top"><div><div class="eyebrow">Output / 02</div><h2 id="exportTitle">Export your typeface</h2></div><button data-close="exportModal" aria-label="Close export">×</button></div><div class="formgrid"><div><label class="fieldlabel" for="fontFamily">Family name</label><input class="textinput" id="fontFamily" maxlength="55"></div><div><label class="fieldlabel" for="fontStyle">Instance style (optional)</label><input class="textinput" id="fontStyle" maxlength="40" placeholder="Automatic"></div></div><div class="exportchoices" id="exportChoices"><button class="export-choice selected" data-format="static"><span class="ext">TTF</span><span><b>Static TrueType instance</b><span class="desc">Installable outlines with the current design settings baked in.</span></span></button><button class="export-choice" data-format="variable"><span class="ext">VF</span><span><b>Variable TrueType</b><span class="desc">Real weight (100–900), width (65–155%) and custom height (350–1000 u) axes. Other settings are fixed.</span></span></button><button class="export-choice" data-format="svg"><span class="ext">SVG</span><span><b>Vector artwork</b><span class="desc">Current sample as paths for Illustrator, Affinity or Figma.</span></span></button><button class="export-choice" data-format="png"><span class="ext">PNG</span><span><b>Raster artwork</b><span class="desc">High-resolution sample image with optional transparent background.</span></span></button><button class="export-choice" data-format="json"><span class="ext">JSON</span><span><b>Editable project</b><span class="desc">All controls, text, glyph overrides and kerning pairs.</span></span></button></div><div class="export-option-row hidden" id="artOptions"><label><input type="checkbox" id="transparentExport" checked>Transparent background</label><label>PNG width <select class="select" id="pngWidth"><option value="1600">1600 px</option><option value="3000" selected>3000 px</option><option value="5000">5000 px</option></select></label></div><div class="note" id="exportNote">The font is generated locally from the outline engine. No external fonts or services are used.</div><div class="modalfooter"><button data-close="exportModal" class="ghost">Cancel</button><button class="primary" id="doExport">Generate TTF</button></div></section></div>
+<div class="modal" id="helpModal" hidden><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="helpTitle"><div class="dialog-top"><div><div class="eyebrow">Studio / guide</div><h2 id="helpTitle">Design your own instance</h2></div><button data-close="helpModal" aria-label="Close guide">×</button></div><div class="helptext"><h3>Family first</h3><p>Stroke weight runs from 0 (hairline) to 900. The size slider and field in Type tester set the preview from 0 to 900 pixels per em. Zero hides the specimen at actual size. Fit shows the full sample at any size. Preview size has no effect on exported artwork or fonts.</p><p>The All glyphs section changes the entire family. Hover over advanced headings to reveal their controls; click to keep a section open. Keyboard users can click with Enter or Space. Reset All Settings beside the preset selector restores the full workspace, including your sample, individual edits and spacing. Press ⌘Z to undo. Saved files and your welcome preference stay intact.</p><h3>Individual glyphs</h3><p>Click a character to inspect it without editing. Open Individual glyph and explicitly unlock the selected glyph. Selecting another character, undoing, or leaving inspection locks editing again. Glyph exceptions lists custom characters and can pause them for preview and export without deleting any settings. Clear overrides requires a second click and is undoable.</p><h3>Vector points</h3><p>Unlock a glyph and choose Edit vector points. Drag a node or draw a selection box. Shift-click to add or remove a point. Double-click a node to select the entire contour. Use the bracket keys to cycle points, arrow keys to nudge and Shift to step by ten. X and Y position the selection centre in font units.</p><p>Pull moves neighbours within a radius. Curve bows one edge with both ends fixed. Bend, Tilt, Rotate and Scale affect the selection or the whole glyph. Shift snaps rotation or limits scaling to one axis. Smooth softens selected corners. Option-drag pans. Zoom with +, − or Option-scroll. Escape cancels a drag. Done locks the glyph.</p><p>Point edits track the family proportions. When a different letterform changes the point layout, CERBERA pauses those points until you restore the original form. Reset points keeps the four individual settings. Projects with points, weights below 100 or preview sizes outside 24–240 px use version 4.</p><h3>Optical spacing</h3><p>Automatic kerning uses the facing edges of letters, hand-tuned pairs and consistent tabular spacing. Highlight two characters in Sample and click Spacing, or type any two supported characters in Kerning &amp; spacing. The pair slider changes every occurrence and both fonts. Values are in design units at 100% width. Manual pairs override family kerning strength. Use optical restores automatic placement.</p><p>For just one occurrence or a longer passage, highlight the text and choose Selection. Positive values add space inside your selection. Negative values bring the letters closer. Optical refines spacing using the current outlines. Local spacing stays in the project and exported artwork. Changing the sample preset clears local spacing. Undo restores it.</p><h3>Font pairings</h3><p>Choose a glyph to see it in a word alongside supporting type, or open Font pairings below Sample. Auto suggests a face based on the preview and weight. Choose a family to keep it while editing. All six compares your line in every family at one weight. Select a tile to keep that family and weight. Edit text changes only this preview. Clear it to restore suggested copy.</p><p>These are session previews. They leave the project, individual edits, font files and artwork unchanged. The fonts are bundled for offline viewing. Reset All Settings, opening a project or starting a new workspace restores Auto.</p><h3>Library & comparison</h3><p>Hover over Extended to reveal accented Latin characters; click to pin it open. Glyph metrics appear on hover or keyboard focus. Compare captures a session-only design reference and restores it with Undo available. Focus hides the control panel and library; Escape exits. Signature restores the CERBERA heading, italic quotation and Isaac Asimov credit without changing the type design. Editing the text switches to plain type.</p>
+<h3>Export</h3><p>Static TTF captures the current design. Variable TTF interpolates weight, width and custom glyph height (HGHT) around 500 / 100% / 700 u. In compatible hosts, kerning follows width and line metrics follow height. Other design choices, including letterform alternatives, are baked into the outlines. Some hosts hide custom axes or ignore metric variations. SVG artwork contains paths.</p><h3>Project files</h3><p>Save a project to keep your text, settings, exceptions and kerning. On macOS, use ⌘S to save and ⇧⌘S to save a copy. Workspace recovery is local and separate. A recovered draft always asks for a destination on its first save.</p><h3>Studio shortcuts</h3><p>⌘1, ⌘2 and ⌘3 switch views. ⌘G toggles guides, ⌘0 toggles fit and ⇧⌘I swaps colours. Press ⌘E to export.</p><h3>Type design</h3><p>Original CERBERA outlines, 2026. Extreme settings can close small counters. Check spacing and optical balance at the intended size.</p><section aria-labelledby="companionLicenceHeading">
+<h3 id="companionLicenceHeading">Companion font licences</h3>
+<details>
+<summary style="cursor:pointer;padding:5px 0">IBM Plex Sans</summary>
+<pre style="white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;max-width:100%;font:11px/1.5 var(--mono,monospace)">Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</details>
+<details>
+<summary style="cursor:pointer;padding:5px 0">Source Serif 4</summary>
+<pre style="white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;max-width:100%;font:11px/1.5 var(--mono,monospace)">Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</details>
+<details>
+<summary style="cursor:pointer;padding:5px 0">Barlow Semi Condensed</summary>
+<pre style="white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;max-width:100%;font:11px/1.5 var(--mono,monospace)">Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</details>
+<details>
+<summary style="cursor:pointer;padding:5px 0">Source Sans 3</summary>
+<pre style="white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;max-width:100%;font:11px/1.5 var(--mono,monospace)">Copyright 2010-2020 Adobe (http://www.adobe.com/), with Reserved Font Name &#x27;Source&#x27;. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</details>
+<details>
+<summary style="cursor:pointer;padding:5px 0">Inter</summary>
+<pre style="white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;max-width:100%;font:11px/1.5 var(--mono,monospace)">Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</details>
+<details>
+<summary style="cursor:pointer;padding:5px 0">IBM Plex Mono</summary>
+<pre style="white-space:pre-wrap;word-wrap:break-word;overflow-wrap:anywhere;max-width:100%;font:11px/1.5 var(--mono,monospace)">Copyright © 2017 IBM Corp. with Reserved Font Name &quot;Plex&quot;
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+
+This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+&quot;Font Software&quot; refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+&quot;Reserved Font Name&quot; refers to any names specified as such after the
+copyright statement(s).
+
+&quot;Original Version&quot; refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+&quot;Modified Version&quot; refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+&quot;Author&quot; refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+</pre>
+</details>
+</section>
+</div><div class="modalfooter"><button class="primary" data-close="helpModal">Done</button></div></section></div><div class="toast" role="status" id="toast" hidden></div>
+<script src="studio.js"></script></body></html>
